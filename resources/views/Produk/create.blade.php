@@ -1,0 +1,73 @@
+@extends('layouts.app')
+
+@section('title', 'Tambah Produk - Bloomies')
+
+@section('content')
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-7">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h1 class="h4 mb-0">Tambah Produk</h1>
+                <a href="{{ url('/produk') }}" class="btn btn-outline-secondary btn-sm">Kembali</a>
+            </div>
+
+            @if ($errors->any())
+                <div class="alert alert-danger">
+                    <ul class="mb-0">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <form action="{{ url('/produk') }}" method="POST">
+                        @csrf
+
+                        <div class="mb-3">
+                            <label for="nama_produk" class="form-label">Nama Produk</label>
+                            <input
+                                type="text"
+                                id="nama_produk"
+                                name="nama_produk"
+                                value="{{ old('nama_produk') }}"
+                                class="form-control @error('nama_produk') is-invalid @enderror"
+                                required
+                            >
+                            @error('nama_produk')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="harga" class="form-label">Harga (Rp)</label>
+                            <input
+                                type="number"
+                                id="harga"
+                                name="harga"
+                                value="{{ old('harga') }}"
+                                min="0"
+                                step="1"
+                                class="form-control @error('harga') is-invalid @enderror"
+                                required
+                            >
+                            @error('harga')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2">
+                            <a href="{{ url('/produk') }}" class="btn btn-light border">Batal</a>
+                            <button type="submit" class="btn text-white" style="background-color: #4a7c59;">
+                                Simpan Produk
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection
