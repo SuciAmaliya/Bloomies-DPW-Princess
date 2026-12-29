@@ -59,6 +59,23 @@
                             @enderror
                         </div>
 
+                        <div class="mb-3">
+                            <label for="stok" class="form-label">Stok</label>
+                            <input
+                                type="number"
+                                id="stok"
+                                name="stok"
+                                value="{{ old('stok', $produk->stok) }}"
+                                min="0"
+                                step="1"
+                                class="form-control @error('stok') is-invalid @enderror"
+                                required
+                            >
+                            @error('stok')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
                         <div class="d-flex justify-content-end gap-2">
                             <a href="{{ url('/produk') }}" class="btn btn-light border">Batal</a>
                             <button type="submit" class="btn text-white" style="background-color: #4a7c59;">

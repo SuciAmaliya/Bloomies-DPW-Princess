@@ -20,6 +20,26 @@ class ProdukController extends Controller
         return null;
     }
 
+    private function pesanValidasi(): array
+    {
+        return [
+            'nama_produk.required' => 'Nama produk wajib diisi.',
+            'nama_produk.string' => 'Nama produk harus berupa teks.',
+            'nama_produk.max' => 'Nama produk maksimal 100 karakter.',
+            'jenis_buket.required' => 'Jenis buket wajib diisi.',
+            'jenis_buket.string' => 'Jenis buket harus berupa teks.',
+            'jenis_buket.max' => 'Jenis buket maksimal 50 karakter.',
+            'harga.required' => 'Harga wajib diisi.',
+            'harga.integer' => 'Harga harus berupa angka bulat tanpa titik atau koma.',
+            'harga.min' => 'Harga tidak boleh kurang dari 0.',
+            'stok.required' => 'Stok wajib diisi.',
+            'stok.integer' => 'Stok harus berupa angka bulat.',
+            'stok.min' => 'Stok tidak boleh kurang dari 0.',
+            'gambar.string' => 'Nama file gambar harus berupa teks.',
+            'gambar.max' => 'Nama file gambar maksimal 255 karakter.',
+        ];
+    }
+
     public function index(Request $request)
     {
         $query = Produk::query();
@@ -51,13 +71,15 @@ class ProdukController extends Controller
 
         $validated = $request->validate([
             'nama_produk' => 'required|string|max:100',
-            'jenis_buket' => 'required|string|max:50',
+            'jenis_buket' => 'nullable|string|max:50',
             'harga' => 'required|integer|min:0',
-            'stok' => 'required|integer|min:0',
+            'stok' => 'nullable|integer|min:0',
             'gambar' => 'nullable|string|max:255',
-        ]);
+        ], $this->pesanValidasi());
 
-        $validated['gambar'] = $validated['gambar'] ?: 'BungaMawar.jpg';
+        $validated['jenis_buket'] = ($validated['jenis_buket'] ?? null) ?: 'Umum';
+        $validated['stok'] = $validated['stok'] ?? 0;
+        $validated['gambar'] = ($validated['gambar'] ?? null) ?: null;
 
         Produk::create($validated);
 
@@ -85,13 +107,17 @@ class ProdukController extends Controller
 
         $validated = $request->validate([
             'nama_produk' => 'required|string|max:100',
-            'jenis_buket' => 'required|string|max:50',
+            'jenis_buket' => 'nullable|string|max:50',
             'harga' => 'required|integer|min:0',
-            'stok' => 'required|integer|min:0',
+            'stok' => 'nullable|integer|min:0',
             'gambar' => 'nullable|string|max:255',
-        ]);
+        ], $this->pesanValidasi());
 
-        $validated['gambar'] = $validated['gambar'] ?: $produk->gambar;
+        $validated['jenis_buket'] = ($validated['jenis_buket'] ?? null) ?: $produk->jenis_buket;
+        $validated['stok'] = $validated['stok'] ?? $produk->stok;
+        $validated['gambar'] = array_key_exists('gambar', $validated)
+            ? ($validated['gambar'] ?: null)
+            : $produk->gambar;
 
         $produk->update($validated);
 
@@ -108,34 +134,5 @@ class ProdukController extends Controller
         $produk->delete();
 
         return redirect('/produk')->with('success', 'Produk berhasil dihapus.');
-    }
-
-    public function katalog(Request $request)
-    {
-        $query = Produk::query();
-
-        if ($request->filled('q')) {
-            $query->where('nama_produk', 'like', '%' . $request->q . '%');
-        }
-
-        if ($request->filled('jenis')) {
-            $query->where('jenis_buket', $request->jenis);
-        }
-
-        if ($request->boolean('tersedia')) {
-            $query->where('stok', '>', 0);
-        }
-
-        $produks = $query->orderByDesc('id_produk')->get();
-        $jenisList = Produk::select('jenis_buket')->distinct()->pluck('jenis_buket');
-
-        return view('katalog.index', compact('produks', 'jenisList'));
-    }
-
-    public function show($id)
-    {
-        $produk = Produk::findOrFail($id);
-
-        return view('katalog.show', compact('produk'));
     }
 }

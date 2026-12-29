@@ -18,7 +18,7 @@ class ProdukSeeder extends Seeder
                 'gambar'      => 'BungaLily.jpg',
             ],
             [
-                'nama_produk' => 'Buket Matahari Ceria',
+                'nama_produk' => 'Buket Matahari',
                 'jenis_buket' => 'Matahari',
                 'harga'       => 135000,
                 'stok'        => 4,
