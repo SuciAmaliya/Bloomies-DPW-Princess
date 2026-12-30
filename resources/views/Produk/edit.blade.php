@@ -76,6 +76,37 @@
                             @enderror
                         </div>
 
+                        <div class="mb-4">
+                            <label for="gambar" class="form-label">Nama File Gambar</label>
+                            <input
+                                type="text"
+                                id="gambar"
+                                name="gambar"
+                                value="{{ old('gambar', $produk->gambar) }}"
+                                placeholder="Contoh: BungaMawar.jpg"
+                                class="form-control @error('gambar') is-invalid @enderror"
+                            >
+                            <div class="form-text">
+                                Isi sesuai nama file di folder <code>public/images</code>, atau kosongkan jika tidak ingin mengubah.
+                            </div>
+                            @error('gambar')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+
+                            @if ($produk->gambar)
+                                <div class="mt-2 d-flex align-items-center gap-2">
+                                    <img
+                                        src="{{ asset('images/' . $produk->gambar) }}"
+                                        alt="{{ $produk->nama_produk }}"
+                                        width="64"
+                                        height="64"
+                                        class="rounded object-fit-cover border"
+                                    >
+                                    <small class="text-muted">Gambar saat ini: <code>{{ $produk->gambar }}</code></small>
+                                </div>
+                            @endif
+                        </div>
+
                         <div class="d-flex justify-content-end gap-2">
                             <a href="{{ url('/produk') }}" class="btn btn-light border">Batal</a>
                             <button type="submit" class="btn text-white" style="background-color: #4a7c59;">

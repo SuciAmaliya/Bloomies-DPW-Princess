@@ -37,7 +37,6 @@
                         <th style="width: 70px;">ID</th>
                         <th style="width: 90px;">Gambar</th>
                         <th>Nama Produk</th>
-                        <th>Jenis Buket</th>
                         <th>Harga</th>
                         <th>Stok</th>
                         <th style="width: 150px;">Aksi</th>
@@ -61,7 +60,6 @@
                                 @endif
                             </td>
                             <td>{{ $produk->nama_produk }}</td>
-                            <td>{{ $produk->jenis_buket }}</td>
                             <td>Rp {{ number_format($produk->harga, 0, ',', '.') }}</td>
                             <td>
                                 {{ $produk->stok }}
@@ -103,7 +101,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="text-center text-muted py-4">
+                            <td colspan="6" class="text-center text-muted py-4">
                                 Belum ada data produk.
                             </td>
                         </tr>
