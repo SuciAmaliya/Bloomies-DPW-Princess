@@ -1,25 +1,27 @@
-# Bloomies-DPW-Princess
+# Bloomies
 
-Website Bloomies (Princess Florist) — Sistem Penjualan Buket Bunga Berbasis Web untuk Florist UMKM.
+Website Bloomies — Sistem Penjualan Buket Bunga Berbasis Web untuk Florist UMKM (Admin & User).
 Proyek UAS DPW - Kelompok Princess.
 
 ## Pembagian Tugas & Branch
 
 - Dwi Sekar Andini (1402025018) — Branch: `sekar-pesanan`
-  - Beranda/Dashboard
-  - Form Input Transaksi (`trs_pesanan`) & Riwayat Transaksi (tanpa Edit/Hapus)
-  - Logika cek & potong stok, diskon 10% (min. 5 buket), `catatan_request` opsional
-  - Layout navigasi utama & merge ke `main`
+  - Migration tambahan (`role` & `user_id`), seeder akun Admin, dan Auth (Login, Register, Logout untuk Admin & User)
+  - Layout navigasi dinamis (`layouts/app.blade.php`) & Dashboard Admin (`beranda.blade.php`)
+  - Form Input Transaksi Admin & Form Pesan Buket User (`trs_pesanan`)
+  - Logika cek & potong stok, diskon 10% (min. 5 buket), `catatan_request` opsional, dan merge ke `main`
 
 - Delphia Oktaviani (1402025014) — Branch: `delphia-pelanggan`
-  - Daftar Pelanggan (`mst_pelanggan` + aksi Hapus)
-  - Form Tambah & Edit Pelanggan
-  - Validasi input & rapihin styling Bootstrap
+  - CRUD Pelanggan Admin (`mst_pelanggan` + validasi input)
+  - Halaman Profil Saya untuk User (ubah data diri sendiri)
+  - Halaman Riwayat Transaksi (Admin semua pesanan, User pesanan sendiri, filter pencarian, tanpa Edit/Hapus)
+  - Halaman Detail/Struk Pesanan (rincian transaksi, diskon, dan catatan request)
 
 - Suci Amaliya (1402025058) — Branch: `suci-produk`
-  - Daftar/Katalog Produk (`mst_produk` + aksi Hapus)
-  - Form Tambah & Edit Produk
-  - 4 foto buket statis di `public/images/` & data dummy
+  - CRUD Produk Admin (`mst_produk` + validasi input, `keterangan`, & penanda stok menipis)
+  - Foto buket statis di `public/images/` & Seeder data dummy produk (termasuk `keterangan`)
+  - Halaman Katalog Produk User/Tamu (pencarian nama buket & filter stok tersedia)
+  - Halaman Detail Buket (info lengkap produk + tombol Pesan)
 
 ## Database
-- Nama database: `db_princess_bloomies` (menggunakan Laravel Migration: `mst_pelanggan`, `mst_produk`, `trs_pesanan`).
+- Nama database: `db_princess_bloomies` (menggunakan Laravel Migration: `users`, `mst_pelanggan`, `mst_produk` termasuk kolom `keterangan`, `trs_pesanan`).

@@ -26,6 +26,7 @@ Route::get('/produk/create', [ProdukController::class, 'create'])->name('produk.
 Route::post('/produk', [ProdukController::class, 'store'])->name('produk.store');
 Route::get('/produk/{id}/edit', [ProdukController::class, 'edit'])->name('produk.edit');
 Route::put('/produk/{id}', [ProdukController::class, 'update'])->name('produk.update');
+Route::patch('/produk/{id}/keterangan', [ProdukController::class, 'updateKeterangan'])->name('produk.keterangan.update');
 Route::delete('/produk/{id}', [ProdukController::class, 'destroy'])->name('produk.destroy');
 
 Route::get('/katalog', [ProdukController::class, 'katalog'])->name('katalog.index');

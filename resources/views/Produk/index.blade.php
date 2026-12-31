@@ -39,6 +39,7 @@
                         <th>Nama Produk</th>
                         <th>Harga</th>
                         <th>Stok</th>
+                        <th>Keterangan</th>
                         <th style="width: 150px;">Aksi</th>
                     </tr>
                 </thead>
@@ -73,6 +74,13 @@
                                 @endif
                             </td>
                             <td>
+                                @if($produk->keterangan)
+                                    {{ $produk->keterangan }}
+                                @else
+                                    <span class="text-muted">-</span>
+                                @endif
+                            </td>
+                            <td>
                                 <div class="d-flex gap-1">
                                     <a
                                         href="{{ url('/produk/' . $produk->id_produk . '/edit') }}"
@@ -101,7 +109,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="text-center text-muted py-4">
+                            <td colspan="7" class="text-center text-muted py-4">
                                 Belum ada data produk.
                             </td>
                         </tr>

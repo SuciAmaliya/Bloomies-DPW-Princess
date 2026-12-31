@@ -14,6 +14,7 @@ class Produk extends Model
         'jenis_buket',
         'harga',
         'stok',
+        'keterangan',
         'gambar',
     ];
 }
