@@ -28,6 +28,8 @@ class AuthController extends Controller
         $user = User::where('email', $request->email)->first();
 
         if ($user && Hash::check($request->password, $user->password)) {
+            $request->session()->regenerate();
+
             session([
                 'user_id' => $user->id,
                 'user_name' => $user->name,
@@ -55,30 +57,24 @@ class AuthController extends Controller
             'name' => 'required|string|max:100',
             'email' => 'required|email|unique:users,email',
             'no_hp' => 'required|max:20',
-            'alamat' => 'required',
-            'password' => 'required|min:6',
-            'password_confirmation' => 'required',
+            'alamat' => 'required|string',
+            'password' => 'required|min:6|confirmed',
         ]);
 
-        if ($request->password !== $request->password_confirmation) {
-            return back()->withErrors([
-                'password_confirmation' => 'Konfirmasi password tidak cocok!',
-            ])->withInput();
-        }
+        DB::transaction(function () use ($request) {
+            $user = new User();
+            $user->name = $request->name;
+            $user->email = $request->email;
+            $user->password = Hash::make($request->password);
+            $user->role = 'user';
+            $user->save();
 
-        // Simpan ke tabel users
-        $user = new User();
-        $user->name = $request->name;
-        $user->email = $request->email;
-        $user->password = Hash::make($request->password);
-        $user->role = 'user';
-        $user->save();
-
-        // Raw SQL sesuai contoh Pertemuan 9 (sementara, sebelum Pelanggan.php Delphia masuk)
-        DB::insert(
-            'INSERT INTO mst_pelanggan (user_id, nama_pelanggan, no_hp, alamat, created_at, updated_at) VALUES (?, ?, ?, ?, NOW(), NOW())',
-            [$user->id, $request->name, $request->no_hp, $request->alamat]
-        );
+            // Raw SQL sementara sebelum model Pelanggan terintegrasi penuh
+            DB::insert(
+                'INSERT INTO mst_pelanggan (user_id, nama_pelanggan, no_hp, alamat, created_at, updated_at) VALUES (?, ?, ?, ?, NOW(), NOW())',
+                [$user->id, $request->name, $request->no_hp, $request->alamat]
+            );
+        });
 
         return redirect('/login')->with('success', 'Akun berhasil dibuat, silakan login.');
     }
