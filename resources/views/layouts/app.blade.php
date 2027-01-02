@@ -26,6 +26,10 @@
                                     href="/">Beranda</a>
                             </li>
                             <li class="nav-item">
+                                <a class="nav-link px-3 {{ request()->is('katalog*') ? 'active fw-semibold bg-white bg-opacity-25 rounded-3' : '' }}"
+                                    href="/katalog">Katalog</a>
+                            </li>
+                            <li class="nav-item">
                                 <a class="nav-link px-3 {{ request()->is('produk*') ? 'active fw-semibold bg-white bg-opacity-25 rounded-3' : '' }}"
                                     href="/produk">Produk</a>
                             </li>
@@ -42,6 +46,10 @@
                                     href="/riwayat">Riwayat</a>
                             </li>
                         @else
+                            <li class="nav-item">
+                                <a class="nav-link px-3 {{ request()->is('/') ? 'active fw-semibold bg-white bg-opacity-25 rounded-3' : '' }}"
+                                    href="/">Beranda</a>
+                            </li>
                             <li class="nav-item">
                                 <a class="nav-link px-3 {{ request()->is('katalog*') ? 'active fw-semibold bg-white bg-opacity-25 rounded-3' : '' }}"
                                     href="/katalog">Katalog</a>
@@ -70,6 +78,10 @@
                             </form>
                         </li>
                     @else
+                        <li class="nav-item">
+                            <a class="nav-link px-3 {{ request()->is('/') ? 'active fw-semibold bg-white bg-opacity-25 rounded-3' : '' }}"
+                                href="/">Beranda</a>
+                        </li>
                         <li class="nav-item">
                             <a class="nav-link px-3 {{ request()->is('katalog*') ? 'active fw-semibold bg-white bg-opacity-25 rounded-3' : '' }}"
                                 href="/katalog">Katalog</a>

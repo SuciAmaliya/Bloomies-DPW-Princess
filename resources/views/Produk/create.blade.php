@@ -34,6 +34,13 @@
     }
 </style>
 
+@php
+    $jenisCollection = collect($jenisList ?? [])
+        ->filter(fn ($item) => filled($item))
+        ->values();
+    $presetJenis = ['Mawar', 'Tulip', 'Lily', 'Matahari', 'Lavender', 'Mix', 'Anggrek'];
+@endphp
+
 <div class="container py-4">
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h3 class="mb-0">Tambah Produk</h3>
@@ -69,6 +76,79 @@
                     >
                     @error('nama_produk')
                         <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                </div>
+
+                <div class="mb-3">
+                    <label for="jenis_buket" class="form-label">Jenis Buket</label>
+                    <input
+                        type="text"
+                        id="jenis_buket"
+                        name="jenis_buket"
+                        maxlength="50"
+                        value="{{ old('jenis_buket') }}"
+                        placeholder="Pilih cepat di bawah atau ketik manual (mis. Anggrek)"
+                        class="form-control @error('jenis_buket') is-invalid @enderror"
+                    >
+
+                    <div class="dropdown position-relative w-100 mt-2">
+                        <button
+                            type="button"
+                            id="jenisDropdownBtn"
+                            class="btn btn-sm w-100 d-flex justify-content-between align-items-center text-start bloomies-dropdown-btn"
+                            data-bs-toggle="dropdown"
+                            data-bs-display="static"
+                            aria-expanded="false"
+                        >
+                            <span id="jenisDropdownLabel">{{ old('jenis_buket') ?: 'Pilih jenis cepat...' }}</span>
+                            <span class="dropdown-toggle"></span>
+                        </button>
+
+                        <ul class="dropdown-menu shadow-sm bloomies-dropdown-menu">
+                            @foreach($jenisCollection as $jenis)
+                                <li>
+                                    <button
+                                        type="button"
+                                        class="dropdown-item jenis-option {{ old('jenis_buket') === $jenis ? 'active' : '' }}"
+                                        data-value="{{ $jenis }}"
+                                    >
+                                        {{ $jenis }}
+                                    </button>
+                                </li>
+                            @endforeach
+
+                            @foreach($presetJenis as $preset)
+                                @unless($jenisCollection->contains(fn ($item) => strcasecmp($item, $preset) === 0))
+                                    <li>
+                                        <button
+                                            type="button"
+                                            class="dropdown-item jenis-option {{ old('jenis_buket') === $preset ? 'active' : '' }}"
+                                            data-value="{{ $preset }}"
+                                        >
+                                            {{ $preset }}
+                                        </button>
+                                    </li>
+                                @endunless
+                            @endforeach
+
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <button
+                                    type="button"
+                                    class="dropdown-item jenis-option fw-semibold"
+                                    data-manual="1"
+                                >
+                                    + Ketik manual...
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="form-text">
+                        Bisa pakai jenis yang sudah ada atau ketik nama baru (mis. <code>Anggrek</code>) tanpa diubah otomatis.
+                    </div>
+                    @error('jenis_buket')
+                        <div class="invalid-feedback d-block">{{ $message }}</div>
                     @enderror
                 </div>
 
@@ -201,6 +281,42 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+    const inputJenis = document.getElementById('jenis_buket');
+    const labelJenisBtn = document.getElementById('jenisDropdownLabel');
+    const jenisOptions = document.querySelectorAll('.jenis-option');
+
+    function syncJenisActive() {
+        const current = (inputJenis.value || '').trim().toLowerCase();
+        jenisOptions.forEach(function (item) {
+            if (item.dataset.manual === '1') return;
+            const val = (item.dataset.value || '').trim().toLowerCase();
+            item.classList.toggle('active', current !== '' && current === val);
+        });
+    }
+
+    jenisOptions.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            if (btn.dataset.manual === '1') {
+                labelJenisBtn.textContent = 'Mode ketik manual';
+                inputJenis.focus();
+                return;
+            }
+
+            const val = btn.dataset.value || '';
+            inputJenis.value = val;
+            labelJenisBtn.textContent = val || 'Pilih jenis cepat...';
+            syncJenisActive();
+        });
+    });
+
+    inputJenis.addEventListener('input', function () {
+        const val = inputJenis.value.trim();
+        labelJenisBtn.textContent = val || 'Pilih jenis cepat...';
+        syncJenisActive();
+    });
+
+    syncJenisActive();
+
     const inputGambar = document.getElementById('gambar');
     const labelBtn = document.getElementById('gambarDropdownLabel');
     const options = document.querySelectorAll('.gambar-option');
